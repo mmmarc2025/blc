@@ -342,6 +342,7 @@ body{
       transform: translateY(0) scale(0.99);
     }
 
+    .nav-btn{ flex: 0 0 auto; max-width: 100%; }
     /* ===== RWD ===== */
     @media (max-width: 900px){
       :root{ --btnW: 180px; --btnH: 60px; --btnGap: 14px; }
@@ -349,8 +350,14 @@ body{
       .brand .tiny{ font-size:13px; }
     }
     @media (max-width: 560px){
-      :root{ --btnW: 46vw; --btnH: 58px; --btnGap: 12px; }
+      :root{ --btnW: calc((100vw - 96px) / 2); --btnH: 54px; --btnGap: 10px; }
       .brand .tiny{ font-size:12px; }
+      .nav-btn{
+        padding: 0 4px;
+        letter-spacing: 0;
+        font-size: clamp(11px, 3.05vw, 14px);
+        line-height: 1.25;
+      }
     }
 	
 	/* ===== 燈箱 ===== */
@@ -579,9 +586,6 @@ body.is-lock{ overflow:hidden; }
 		
 </div><br>
 	<div class="video-grid">
-  <a class="nav-btn" href="./p10_goshuin-rules.html">受天同脈集印帳<br>預約規範</a>
-</div><br>
-	<div class="video-grid">
 
   <img
     class="video-thumb"
@@ -639,7 +643,7 @@ body.is-lock{ overflow:hidden; }
        </div>
 
       <div class="actions">
-        <a class="action-btn next" href="./p01_history.html">
+        <a class="action-btn next" href="./p10_goshuin-rules.html">
           <span></span>
         </a>
       </div>
@@ -657,7 +661,8 @@ body.is-lock{ overflow:hidden; }
         <a class="nav-btn" href="./p06_ghost-festival.html">七月薦拔大法會<br>慶讚中元普度</a>
         <a class="nav-btn" href="./p07_chongyang.html">九月九重陽暨<br/>玄天上帝得道飛昇</a>
         <a class="nav-btn" href="./p08_tianshe.html">天赦日</a>
-        <a class="nav-btn is-invert" href="./09_videos.html">北靈宮<br>相關影片介紹</a>
+        <a class="nav-btn is-invert" href="./p09_videos.html">北靈宮<br>相關影片介紹</a>
+        <a class="nav-btn" href="./p10_goshuin-rules.html">御朱印<br>公告</a>
       </nav>
     </div>
 

@@ -12,9 +12,9 @@
 <link rel="preconnect" href="https://i.ytimg.com">
 <link rel="preconnect" href="https://www.google.com">
 <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+<title>北靈宮｜御朱印公告</title>
 
-<title>北靈宮｜受天同脈集印帳預約規範</title>
-<link rel="icon" type="image/svg+xml" href="favicon.svg">
+
 
 <style>
 :root{
@@ -29,8 +29,8 @@
   --panelBaseH:60vh;
   --panelExtraH:5vh;
 
-  --panelMinRatio:0.40;
-  --panelMaxRatio:0.75;
+  --panelMinRatio:0.42;
+  --panelMaxRatio:0.50;
 
   --inkBottomOverlap:92px;
   --navOffsetY:1.1;
@@ -50,6 +50,7 @@
 
   --gold:#f5d36a;
   --dark:#2b1c0f;
+  --ink:#42210b;
 }
 
 /* Reset */
@@ -92,7 +93,7 @@ body{
 .content-panel{
   position:relative;
   height:calc(var(--panelBaseH) + var(--panelExtraH));
-  background-color:transparent;
+  background-color:#fff;
   border-radius:16px;
   box-shadow:0 18px 38px rgba(0,0,0,.25);
   overflow:hidden;
@@ -100,11 +101,112 @@ body{
 
 .content-scroll{
   height:100%;
-  overflow:auto;
-  padding:30px 34px 40px;
-  color:var(--dark);
+  overflow:hidden;
+  padding:0;
+  color:var(--ink);
   line-height:1.8;
-  text-align: center; 
+  text-align:left;
+}
+
+/* ===== 科儀內文：左圖、右卷 ===== */
+.rite{
+  display:flex;
+  align-items:stretch;
+  height:100%;
+  min-height:0;
+  background:#fff;
+}
+.rite-visual{
+  flex:0 0 43.5%;
+  margin:0;
+  min-width:0;
+  min-height:0;
+  background:#6a1014;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+}
+.rite-visual img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center 42%;
+  display:block;
+}
+.rite-copy{
+  flex:1 1 auto;
+  min-width:0;
+  min-height:0;
+  overflow:auto;
+  padding:26px 32px 168px;
+  color:var(--ink);
+  font-family:"Songti TC","PMingLiU","Songti SC","Noto Serif TC","Noto Serif CJK TC","Source Han Serif TC","STSong",serif;
+  font-size:clamp(15px, 1.35vw, 18px);
+  line-height:1.95;
+  -webkit-overflow-scrolling:touch;
+}
+.rite-copy::-webkit-scrollbar{ width:8px; }
+.rite-copy::-webkit-scrollbar-thumb{
+  background:rgba(66,33,11,.35);
+  border-radius:8px;
+}
+.rite-title{
+  margin:2px 0 8px;
+  text-align:center;
+  font-size:clamp(20px, 2vw, 28px);
+  font-weight:700;
+  letter-spacing:.08em;
+  line-height:1.45;
+  color:var(--ink);
+}
+.rite-h{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  margin:1.15em 0 .55em;
+  font-size:clamp(18px, 1.7vw, 24px);
+  font-weight:700;
+  letter-spacing:.22em;
+  line-height:1.4;
+  color:var(--ink);
+}
+.rite-h::before,
+.rite-h::after{
+  content:"";
+  width:48px;
+  height:22px;
+  flex:0 0 48px;
+  background:url("./images/rite-cloud.svg") center / contain no-repeat;
+}
+.rite-h::after{ transform:scaleX(-1); }
+.rite-copy p{
+  margin:0 0 .85em;
+  text-align:justify;
+  text-justify:inter-character;
+}
+.rite-line,
+.rite-stop,
+.rite-seal{
+  text-align:left;
+  text-justify:auto;
+}
+.rite-stop{
+  margin-top:1em;
+  font-weight:700;
+  letter-spacing:.06em;
+}
+.rite-copy a{
+  color:#7a1f14;
+  font-weight:700;
+  text-underline-offset:.18em;
+}
+.rite-url{
+  text-align:left;
+  text-justify:auto;
+  word-break:break-all;
+  font-weight:700;
 }
 
 /* ===== UI 層 ===== */
@@ -230,13 +332,14 @@ body{
   animation: inkBreath 6s ease-in-out infinite;
 }
 
-/* ===== 九按鈕 ===== */
+/* ===== 十按鈕 ===== */
 .nav-panel{
   position:absolute;
   left:50%;
   bottom:calc(var(--inkBottomOverlap) * var(--navOffsetY) - var(--navPageShift));
   transform:translateX(-50%);
   width:min(var(--max), calc(100% - var(--safeX)*2));
+  max-width:calc(100% - var(--safeX)*2);
   pointer-events:auto;
 }
 
@@ -245,12 +348,14 @@ body{
   flex-wrap:wrap;
   justify-content:center;
   gap:var(--btnGap);
+  max-width:100%;
 }
 
     /* ===== 按鈕：使用 PNG 底圖（可反向色） ===== */
     .nav-btn{
       width: var(--btnW);
       height: var(--btnH);
+      flex: 0 0 auto;
       display:flex;
       align-items:center;
       justify-content:center;
@@ -301,16 +406,7 @@ body{
   transform: translateY(-2px) scale(1.02);
 }
 
-    @keyframes rise{
-      from{ transform: translateY(18px); opacity:0; }
-      to{ transform: translateY(0); opacity:1; }
-    }
-    @keyframes float{
-      0%,100%{ transform: translateY(0); }
-      50%{ transform: translateY(-6px); }
-    }
-
-    /* 光澤掃過（維持原本效果） */
+      /* 光澤掃過（維持原本效果） */
     .nav-btn::after{
       content:"";
       position:absolute;
@@ -349,203 +445,36 @@ body{
       .brand .tiny{ font-size:13px; }
     }
     @media (max-width: 560px){
-      :root{ --btnW: 46vw; --btnH: 58px; --btnGap: 12px; }
+      :root{ --btnW: calc((100vw - 96px) / 2); --btnH: 54px; --btnGap: 10px; }
       .brand .tiny{ font-size:12px; }
+      .nav-btn{
+        padding: 0 4px;
+        letter-spacing: 0;
+        font-size: clamp(11px, 3.05vw, 14px);
+        line-height: 1.25;
+      }
     }
-	
-	/* ===== 燈箱 ===== */
-.gallery{
-  display:grid;
-  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
-  gap: 14px;
-}
-
-.gallery__item{
-  border-radius: 12px;
-  overflow:hidden;
-  background: rgba(0,0,0,.06);
-  cursor:pointer;
-  position:relative;
-}
-
-.gallery__item img{
-  width:100%;
-  height:160px;
-  object-fit: cover;
-  display:block;
-  transform: scale(1);
-  transition: transform .2s ease;
-}
-
-.gallery__item:active img{
-  transform: scale(0.98);
-}
-
-/* ===== Universal Touch Lightbox ===== */
-.lightbox{
-  position: fixed;
-  inset: 0;
-  z-index: 999999;              /* 永遠最上層 */
-  display: none;
-  align-items: center;
-  justify-content: center;
-  padding: clamp(12px, 2vw, 24px);
-}
-.lightbox.is-open{ display:flex; }
-
-.lightbox__backdrop{
-  position:absolute;
-  inset:0;
-  background: rgba(0,0,0,.78);
-  backdrop-filter: blur(6px);
-}
-
-.lightbox__panel{
-  position: relative;
-  width: min(1200px, 94vw);
-  max-height: 90vh;
-  border-radius: 16px;
-  overflow: hidden;
-  background: rgba(15,15,15,.86);
-  border: 1px solid rgba(255,255,255,.15);
-  box-shadow: 0 30px 70px rgba(0,0,0,.45);
-  z-index: 1;
-}
-
-.lightbox__content{
-  width:100%;
-  padding: 18px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-}
-
-/* 圖片自適應 */
-.lightbox__content img{
-  max-width: 100%;
-  max-height: calc(90vh - 120px); /* 留給關閉按鈕 */
-  width:auto;
-  height:auto;
-  border-radius: 12px;
-  display:block;
-}
-
-/* HTML5 影片自適應 */
-.lightbox__content video{
-  width: min(1100px, 94vw);
-  max-height: calc(90vh - 120px);
-  border-radius: 12px;
-  background:#000;
-}
-
-/* iframe 影片（YouTube/Vimeo）16:9 */
-.lightbox__iframe{
-  width: min(1100px, 94vw);
-  aspect-ratio: 16/9;
-  border-radius: 12px;
-  overflow:hidden;
-  background:#000;
-}
-.lightbox__iframe iframe{
-  width:100%;
-  height:100%;
-  border:0;
-  display:block;
-}
-
-/* 觸控友善的關閉按鈕 */
-.lightbox__close{
-  position:absolute;
-  top: 12px;
-  right: 12px;
-  height: 56px;
-  min-width: 120px;
-  padding: 0 16px;
-  border-radius: 999px;
-  border: 1px solid rgba(255,255,255,.35);
-  background: rgba(0,0,0,.45);
-  color:#fff;
-  cursor:pointer;
-  z-index: 2;
-
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  gap: 10px;
-
-  -webkit-tap-highlight-color: transparent;
-  touch-action: manipulation;
-}
-.lightbox__close span:first-child{ font-size: 22px; line-height: 1; }
-.lightbox__closeText{ font-size: 15px; letter-spacing: .12em; }
-
-body.is-lock{ overflow:hidden; }
-	/* ===== 燈箱 ===== */
-	
-	/* ===== 影片雙欄排列 ===== */
-.video-grid{
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  gap:6%;
-  width:100%;
-  margin:0 auto;
-}
-
-.video-thumb{
-  width:40%;
-  max-width:520px;
-  height:auto;
-  cursor:pointer;
-  transition: transform .2s ease;
-}
-
-.video-thumb:active{
-  transform: scale(0.97);
-}
-		/* ===== 影片雙格RWD ===== */
-	@media (max-width: 900px){
-  .video-grid{
-    flex-direction:column;
-    gap:24px;
-  }
-
-  .video-thumb{
-    width:80%;
-  }
-}
-
-.title-text span{
-  display:block;
-  max-width:92%;
-  line-height:1.25;
-  text-align:center;
-  white-space:normal;
-  font-size:clamp(15px, 2vw, 30px);
-  letter-spacing:.06em;
-}
-
-.rules{
-  text-align:left;
-  width:min(860px, 100%);
-  margin:8px auto 0;
-  color:var(--dark);
-  font-size:clamp(16px, 1.65vw, 20px);
-  line-height:1.9;
-}
-.rules p{ margin:.55em 0; }
-.rules .rules-h{
-  text-align:center;
-  font-weight:700;
-  font-size:1.12em;
-  margin:1.15em 0 .45em;
-}
-.rules a{
-  color:#7a1f14;
-  font-weight:700;
-  text-underline-offset:.18em;
-}
-.rules a:active{ opacity:.72; }
+    @media (max-width: 720px){
+      .rite{ flex-direction:column; }
+      .rite-visual{
+        flex: 0 0 148px;
+        height: 148px;
+      }
+      .rite-visual img{ object-fit:cover; object-position:center; }
+      .rite-copy{ padding:16px 16px 28px; }
+      .rite-h::before,
+      .rite-h::after{ width:36px; flex-basis:36px; }
+    }
+    @media (max-width: 560px){
+      .content-panel{
+        height: calc(100vh - var(--contentTop) - var(--contentShiftY) - 348px);
+        min-height: 220px;
+      }
+      .rite-visual{
+        flex-basis: 108px;
+        height: 108px;
+      }
+    }
 </style>
 </head>
 
@@ -557,81 +486,56 @@ body.is-lock{ overflow:hidden; }
   <div class="content-layer">
     <div class="content-panel">
       <div class="content-scroll">
-	<div class="video-grid">
+        <div class="rite">
+          <figure class="rite-visual">
+            <img src="images/p9-goshuin-post.jpg" alt="北靈宮御朱印受天同脈啟動預約受印">
+          </figure>
+          <article class="rite-copy">
+            <h1 class="rite-title">松柏嶺受天宮《受天同脈集印帳》<br>御朱印集印注意事項</h1>
 
-  <img
-    class="video-thumb"
-    data-lightbox
-    src="images/p9-goshuin-1.jpg"
-    width="656"
-    height="554"
-    alt="松柏嶺受天宮《受天同脈集印帳》御朱印集印帳"
-  />
+            <h2 class="rite-h">集印緣起</h2>
+            <p>北靈宮非常榮幸參與祖廟松柏嶺受天宮發起的《受天同脈集印帳》集印活動！恪守「先焚香參拜，再受印集章」的禮儀。御朱印不僅是造訪的紀錄，更是上帝公賜予的祝福與參拜憑證；懇請各位秉持誠敬之心，一同圓滿這份神聖的參拜證明！歡迎各位持集印帳的大德前來本宮參拜巡禮，並於本宮各殿完成專屬的 9 枚御朱印集章。</p>
+            <p>由於本宮佔地廣闊且各殿印章分散，為提供大家最完整的引導與服務，將採「完全預約制」，將由服務人員引導您巡禮各殿、圓滿集印！</p>
 
-  <img
-    class="video-thumb"
-    data-lightbox
-    src="images/p9-goshuin-2.jpg"
-    width="656"
-    height="554"
-    alt="受天同脈集印帳封面與紅色鏤空內頁"
-  />
+            <h2 class="rite-h">預約須知</h2>
+            <p class="rite-line">開放預約日子：每週六、週日、週一（每週開放三天）</p>
+            <p class="rite-line">開放用印時間：早上 08:00 － 下午 17:00</p>
+            <p class="rite-line">本宮廟址：桃園市龜山區大青坑青龍嶺靈龜岩 12-1 號</p>
+            <p>溫馨提醒：請務必提前預約，切勿未預約自行前往！因廟方勤務繁忙，若未提前預約，恐無法即時抽派工作人員引導集印，敬請各位善信體諒與配合。</p>
 
-</div><br>
-	<div class="video-grid">
+            <h2 class="rite-h">如何預約</h2>
+            <p>請於來宮前透過以下兩種方式進行預約，並於預約成功後，按時抵達本宮，將由廟方人員帶領您前往各殿集印：</p>
+            <p class="rite-line">LINE 官方帳號預約：搜尋 ID @lshlblc 即可私訊預約。</p>
+            <p class="rite-line">電話預約：撥打服務專線 03-3298685。</p>
 
-  <img
-    class="video-thumb"
-    data-lightbox
-    src="images/p9-goshuin-post.jpg"
-    width="656"
-    height="554"
-    alt="北靈宮御朱印受天同脈啟動預約受印"
-  />
+            <h2 class="rite-h">蓋印流程</h2>
+            <p>本宮御朱印共分為 4 個站點、總計 9 枚印章（搭配 3 種顏色的印台）。請於工作人員陪同下，依序完成以下步驟：</p>
+            <p class="rite-stop">第一站　靈山傳奇供品流通處</p>
+            <p class="rite-seal">第 1 印：使用紫色印台，蓋【左上紫雲章】（請重壓）</p>
+            <p class="rite-seal">第 2 印：使用紫色印台，蓋【右下紫雲章】（請重壓）</p>
+            <p class="rite-stop">第二站　本宮消災殿</p>
+            <p class="rite-seal">第 3 印：使用黑色印台，蓋【右方參拜章】（請輕壓並左右搖晃）</p>
+            <p class="rite-seal">第 4 印：使用黑色印台，蓋【中上本宮 Logo 章】（請輕壓並左右搖晃）</p>
+            <p class="rite-seal">第 5 印：使用黑色印台，蓋【左方歲次年月日章】（請輕壓並左右搖晃）</p>
+            <p class="rite-seal">第 6 印：使用紅色印台，蓋【中央玄武章】（請重壓）</p>
+            <p class="rite-stop">第三站　本宮靈山寶殿</p>
+            <p class="rite-seal">第 7 印：使用黑色印台，蓋【玉虛師相章】（請輕壓並左右搖晃）</p>
+            <p class="rite-seal">第 8 印：使用黑色印台，蓋【玄天上帝章】（請輕壓並左右搖晃）</p>
+            <p class="rite-stop">第四站　本宮五路財神祈願殿</p>
+            <p class="rite-seal">第 9 印：使用紅色印台，蓋【右下角元寶章】</p>
+            <p class="rite-seal">最後落款：請使用墨筆於集印頁親自寫上【今日歲次年、月、日】，即大功告成！</p>
 
-</div><br>
-<hr style="border: none; height: 1px; background-color: #fff;">
-<article class="rules">
-<p>📣松柏嶺受天宮《受天同脈集印帳》御朱印集印注意事項！</p>
-<p>北靈宮非常榮幸參與 祖廟 松柏嶺受天宮 發起的《受天同脈集印帳》集印活動！恪守「先焚香參拜，再受印集章」的禮儀。御朱印 不僅是造訪的紀錄，更是 上帝公 賜予的祝福與參拜憑證；懇請各位秉持誠敬之心，一同圓滿這份神聖的參拜證明！歡迎各位持集印帳的大德前來本宮參拜巡禮，並於本宮各殿完成專屬的 9 枚御朱印集章。</p>
-<p>由於本宮佔地廣闊且各殿印章分散，為提供大家最完整的引導與服務，將採「完全預約制」，將由服務人員引導您巡禮各殿、圓滿集印！</p>
-<p class="rules-h">【 預約參拜與集印須知 】</p>
-<p>⏰ 開放預約日子：每週六、週日、週一（每週開放三天）</p>
-<p>⌚ 開放用印時間：早上 08:00 － 下午 17:00</p>
-<p>📍 本宮廟址：桃園市龜山區大青坑青龍嶺靈龜岩 12-1 號</p>
-<p>⚠️ 溫馨提醒：請務必提前預約，切勿未預約自行前往！ 因廟方勤務繁忙，若未提前預約，恐無法即時抽派工作人員引導集印，敬請各位善信體諒與配合。</p>
-<p class="rules-h">【 如何預約集印？】</p>
-<p>請於來宮前透過以下兩種方式進行預約，並於預約成功後，按時抵達本宮，將由廟方人員帶領您前往各殿集印：</p>
-<p>🟢 LINE 官方帳號預約：搜尋 ID @lshlblc 即可私訊預約。</p>
-<p>📞 電話預約：撥打服務專線 03-3298685。</p>
-<p class="rules-h">【 北靈宮 9 枚御朱印蓋印流程與祕訣 】</p>
-<p>本宮御朱印共分為 4 個站點、總計 9 枚印章（搭配 3 種顏色的印台）。請於工作人員陪同下，依序完成以下步驟：</p>
-<p>📍 第一站：靈山傳奇供品流通處</p>
-<p>⏺︎ 第 1 印：使用 紫色印台 蓋【 左上紫雲章 】(請重壓)</p>
-<p>⏺︎ 第 2 印：使用 紫色印台 蓋【 右下紫雲章 】(請重壓)</p>
-<p>📍 第二站：本宮消災殿</p>
-<p>⏺︎ 第 3 印：使用 黑色印台 蓋【 右方參拜章 】(請輕壓並左右搖晃)</p>
-<p>⏺︎ 第 4 印：使用 黑色印台 蓋【 中上本宮 Logo 章 】(請輕壓並左右搖晃)</p>
-<p>⏺︎ 第 5 印：使用 黑色印台 蓋【 左方歲次年月日章 】(請輕壓並左右搖晃)</p>
-<p>⏺︎ 第 6 印：使用 紅色印台 蓋【 中央玄武章 】(請重壓)</p>
-<p>📍 第三站：本宮靈山寶殿</p>
-<p>⏺︎ 第 7 印：使用 黑色印台 蓋【 玉虛師相章 】(請輕壓並左右搖晃)</p>
-<p>⏺︎ 第 8 印：使用 黑色印台 蓋【 玄天上帝章 】(請輕壓並左右搖晃)</p>
-<p>📍 第四站：本宮五路財神祈願殿</p>
-<p>⏺︎ 第 9 印：使用 紅色印台 蓋【 右下角元寶章 】</p>
-<p>⏺︎ 最後落款：請使用墨筆於集印頁親自寫上【 今日歲次年、月、日 】，即大功告成！</p>
-<p class="rules-h">💡 小編貼心叮嚀：</p>
-<p>‼️ 請留意各印章力道（重壓或輕壓搖晃），蓋出來的圖案最為清晰莊嚴。</p>
-<p>‼️ 請勿蓋錯印台顏色，全程皆會有廟方人員協助集印，集印完畢請將印章歸回原位。</p>
-<p>‼️ 基於對 「受天同脈集印帳」 的重視，現場恕無法受理將此印章集印於自備之筆記本、白紙或其他非官方紙張上，懇請諸位善信大德體諒與配合，若未依照規定集印至其他紙張之信眾，本宮有權將集印紙張收回。</p>
-<p>‼️ 現場開放結緣 松柏嶺受天宮 受天同脈集印帳，請洽服務人員。</p>
-<p>‼️ 請務必攜帶官方發行之「受天同脈集印帳」（每人限持3本以內），現場恕不受理超額代蓋。</p>
-<p>‼️ 相關資訊 請查看 <a href="https://www.shoutian.org.tw/?act=menuinfo&amp;ml_id=20260807001&amp;cmd=list" target="_blank" rel="noopener noreferrer">松柏嶺受天宮 受天同脈集印章</a></p>
-<p><a href="https://www.shoutian.org.tw/?act=menuinfo&amp;ml_id=20260807001&amp;cmd=list" target="_blank" rel="noopener noreferrer">https://www.shoutian.org.tw/?act=menuinfo&amp;ml_id=20260807001&amp;cmd=list</a></p>
-</article>
-<div style="height:60px;border-radius:12px;"></div>
+            <h2 class="rite-h">貼心叮嚀</h2>
+            <p>請留意各印章力道（重壓或輕壓搖晃），蓋出來的圖案最為清晰莊嚴。</p>
+            <p>請勿蓋錯印台顏色，全程皆會有廟方人員協助集印，集印完畢請將印章歸回原位。</p>
+            <p>基於對「受天同脈集印帳」的重視，現場恕無法受理將此印章集印於自備之筆記本、白紙或其他非官方紙張上，懇請諸位善信大德體諒與配合，若未依照規定集印至其他紙張之信眾，本宮有權將集印紙張收回。</p>
+            <p>現場開放結緣松柏嶺受天宮受天同脈集印帳，請洽服務人員。</p>
+            <p>請務必攜帶官方發行之「受天同脈集印帳」（每人限持 3 本以內），現場恕不受理超額代蓋。</p>
+            <p>相關資訊請查看 <a href="https://www.shoutian.org.tw/?act=menuinfo&amp;ml_id=20260807001&amp;cmd=list" target="_blank" rel="noopener noreferrer">松柏嶺受天宮 受天同脈集印章</a></p>
+            <p class="rite-url"><a href="https://www.shoutian.org.tw/?act=menuinfo&amp;ml_id=20260807001&amp;cmd=list" target="_blank" rel="noopener noreferrer">https://www.shoutian.org.tw/?act=menuinfo&amp;ml_id=20260807001&amp;cmd=list</a></p>
+          </article>
+        </div>
       </div>
-      <div class="resize-handle"></div>
     </div>
   </div>
 
@@ -644,11 +548,11 @@ body.is-lock{ overflow:hidden; }
       </div>
 
       <div class="title-wrap">
-        <div class="title-text"><span>受天同脈集印帳預約規範</span></div>
+        <div class="title-text">御朱印公告</div>
        </div>
 
       <div class="actions">
-        <a class="action-btn next" href="./p09_videos.html">
+        <a class="action-btn next" href="./p01_history.html">
           <span></span>
         </a>
       </div>
@@ -667,196 +571,14 @@ body.is-lock{ overflow:hidden; }
         <a class="nav-btn" href="./p07_chongyang.html">九月九重陽暨<br/>玄天上帝得道飛昇</a>
         <a class="nav-btn" href="./p08_tianshe.html">天赦日</a>
         <a class="nav-btn" href="./p09_videos.html">北靈宮<br>相關影片介紹</a>
+        <a class="nav-btn is-invert" href="./p10_goshuin-rules.html">御朱印<br>公告</a>
       </nav>
-    </div>
+   </div>
 
-  </div>
-</div>
-	<!-- 燈箱容器開頭 -->
-<!-- Universal Touch Lightbox (Image/Video) -->
-<div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true">
-  <div class="lightbox__backdrop" data-lb-close></div>
-
-  <div class="lightbox__panel" role="document">
-    <button class="lightbox__close" type="button" data-lb-close aria-label="關閉燈箱">
-      <span aria-hidden="true">✕</span>
-      <span class="lightbox__closeText">關閉</span>
-    </button>
-
-    <div class="lightbox__content" id="lightboxContent"></div>
   </div>
 </div>
 <!-- Subpage BGM: no enter gate. ../bgm.mp3 via assets/bgm.js (plays after the homepage tap; otherwise the next tap or Enter/Space). -->
 <audio id="bgm" src="../bgm.mp3" loop preload="auto"></audio>
 <script src="../assets/bgm.js"></script>
-	
-	
-	<script>
-/* =========================================================
-   Universal Touch Lightbox (Image / HTML5 Video / YouTube-Vimeo)
-   + YouTube Error 153 hardening (referrerpolicy + nocookie)
-   ---------------------------------------------------------
-   Usage:
-   1) Image:
-      <img data-lightbox src=".../001.jpg">
-      or <a data-lightbox href=".../001.jpg">...</a>
-
-   2) HTML5 video file:
-      <a data-lightbox href=".../intro.mp4">Play</a>
-      or <video data-lightbox src=".../intro.mp4"></video>
-
-   3) YouTube by ID (recommended, avoids URL mistakes):
-      <img data-lightbox data-youtube-id="KnPzXYsPy4E" src="https://img.youtube.com/vi/KnPzXYsPy4E/hqdefault.jpg">
-
-   4) YouTube/Vimeo embed URL:
-      <a data-lightbox data-src="https://www.youtube-nocookie.com/embed/ID?autoplay=1&rel=0&playsinline=1">...</a>
-      <a data-lightbox data-src="https://player.vimeo.com/video/ID?autoplay=1">...</a>
-
-   Notes:
-   - Make sure your <head> meta refresh is correct or remove it:
-     <meta http-equiv="refresh" content="6000000; url=http://...">
-   ========================================================= */
-
-(() => {
-  const lb = document.getElementById('lightbox');
-  const content = document.getElementById('lightboxContent');
-
-  if (!lb || !content) {
-    console.warn('[Lightbox] Missing #lightbox or #lightboxContent');
-    return;
-  }
-
-  const isVideoFile = (url) => /\.(mp4|webm|ogg)(\?.*)?$/i.test(url || '');
-  const isImageFile = (url) => /\.(png|jpg|jpeg|webp|gif|svg)(\?.*)?$/i.test(url || '');
-  const isYouTubeEmbed = (url) => /youtube(-nocookie)?\.com\/embed\//i.test(url || '');
-  const isVimeoEmbed = (url) => /player\.vimeo\.com\/video\//i.test(url || '');
-
-  const safeOrigin = () => {
-    // Some kiosk/offline contexts may have "null" origin; avoid breaking the URL.
-    try {
-      const o = window.location.origin;
-      return (o && o !== 'null') ? encodeURIComponent(o) : '';
-    } catch {
-      return '';
-    }
-  };
-
-  function open(html) {
-    content.innerHTML = html;
-    lb.classList.add('is-open');
-    lb.setAttribute('aria-hidden', 'false');
-    document.body.classList.add('is-lock');
-  }
-
-  function close() {
-    lb.classList.remove('is-open');
-    lb.setAttribute('aria-hidden', 'true');
-    // Clearing stops YouTube/HTML5 video immediately
-    content.innerHTML = '';
-    document.body.classList.remove('is-lock');
-  }
-
-  function buildYouTubeEmbedById(id) {
-    const origin = safeOrigin();
-    const originQS = origin ? `&origin=${origin}` : '';
-    // nocookie + playsinline + modestbranding improves kiosk stability
-    return (
-      `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}` +
-      `?autoplay=1&rel=0&playsinline=1&modestbranding=1${originQS}`
-    );
-  }
-
-  function openIframe(src) {
-    // ✅ referrerpolicy is the key fix for many "Error 153" cases
-    open(`
-      <div class="lightbox__iframe">
-        <iframe
-          src="${src}"
-          allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
-          allowfullscreen
-          referrerpolicy="strict-origin-when-cross-origin"
-        ></iframe>
-      </div>
-    `);
-  }
-
-  function openVideo(src) {
-    open(`
-      <video controls autoplay playsinline>
-        <source src="${src}">
-        您的瀏覽器不支援影片播放。
-      </video>
-    `);
-  }
-
-  function openImage(src) {
-    open(`<img src="${src}" alt="">`);
-  }
-
-  // ✅ Event delegation: works for dynamically injected content
-  document.addEventListener('click', (e) => {
-    const t = e.target.closest('[data-lightbox]');
-    if (!t) return;
-
-    e.preventDefault();
-
-    // 1) Preferred: YouTube ID
-    const ytId = t.dataset.youtubeId;
-    if (ytId) {
-      openIframe(buildYouTubeEmbedById(ytId));
-      return;
-    }
-
-    // 2) data-src > href > src
-    let src = t.dataset.src || t.getAttribute('href') || t.getAttribute('src');
-    if (!src) return;
-
-    // If user accidentally passes a normal YouTube watch URL, convert it
-    // https://www.youtube.com/watch?v=KnPzXYsPy4E -> embed
-    const m = src.match(/youtube\.com\/watch\?v=([a-zA-Z0-9_-]{6,})/i);
-    if (m && m[1]) {
-      openIframe(buildYouTubeEmbedById(m[1]));
-      return;
-    }
-
-    if (isImageFile(src)) {
-      openImage(src);
-      return;
-    }
-
-    if (isVideoFile(src)) {
-      openVideo(src);
-      return;
-    }
-
-    // YouTube/Vimeo embed URL or other iframe URL
-    if (isYouTubeEmbed(src) || isVimeoEmbed(src)) {
-      // If it's youtube.com/embed/..., you may keep it; nocookie is better but optional.
-      // We'll leave as-is; you can pass nocookie yourself in data-src.
-      openIframe(src);
-      return;
-    }
-
-    // Fallback: treat as iframe
-    openIframe(src);
-  });
-
-  // Close when clicking backdrop or close button (elements carrying data-lb-close)
-  lb.addEventListener('click', (e) => {
-    if (e.target.matches('[data-lb-close]')) close();
-  });
-
-  // ESC close (desktop fallback)
-  window.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && lb.classList.contains('is-open')) close();
-  });
-
-  // Optional: expose close for other scripts
-  window.__closeLightbox = close;
-})();
-
-</script>
-	
-	<!-- 燈箱容器結尾 -->
-</body>
+	</body>
 </html>
