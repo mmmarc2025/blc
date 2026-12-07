@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://i.ytimg.com">
 <link rel="preconnect" href="https://www.google.com">
 <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
-<title>北靈宮｜御朱印公告</title>
+<title>北靈宮｜受天同脈集印帳御朱印注意事項</title>
 
 
 
@@ -50,7 +50,6 @@
 
   --gold:#f5d36a;
   --dark:#2b1c0f;
-  --ink:#42210b;
 }
 
 /* Reset */
@@ -93,120 +92,19 @@ body{
 .content-panel{
   position:relative;
   height:calc(var(--panelBaseH) + var(--panelExtraH));
-  background-color:#fff;
+  background-color:transparent;
   border-radius:16px;
   box-shadow:0 18px 38px rgba(0,0,0,.25);
-  overflow:hidden;
+  overflow: visible;
 }
 
 .content-scroll{
   height:100%;
-  overflow:hidden;
-  padding:0;
-  color:var(--ink);
-  line-height:1.8;
-  text-align:left;
-}
-
-/* ===== 科儀內文：左圖、右卷 ===== */
-.rite{
-  display:flex;
-  align-items:stretch;
-  height:100%;
-  min-height:0;
-  background:#fff;
-}
-.rite-visual{
-  flex:0 0 43.5%;
-  margin:0;
-  min-width:0;
-  min-height:0;
-  background:#6a1014;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  overflow:hidden;
-}
-.rite-visual img{
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  object-position:center 42%;
-  display:block;
-}
-.rite-copy{
-  flex:1 1 auto;
-  min-width:0;
-  min-height:0;
   overflow:auto;
-  padding:26px 32px 168px;
-  color:var(--ink);
-  font-family:"Songti TC","PMingLiU","Songti SC","Noto Serif TC","Noto Serif CJK TC","Source Han Serif TC","STSong",serif;
-  font-size:clamp(15px, 1.35vw, 18px);
-  line-height:1.95;
-  -webkit-overflow-scrolling:touch;
-}
-.rite-copy::-webkit-scrollbar{ width:8px; }
-.rite-copy::-webkit-scrollbar-thumb{
-  background:rgba(66,33,11,.35);
-  border-radius:8px;
-}
-.rite-title{
-  margin:2px 0 8px;
-  text-align:center;
-  font-size:clamp(20px, 2vw, 28px);
-  font-weight:700;
-  letter-spacing:.08em;
-  line-height:1.45;
-  color:var(--ink);
-}
-.rite-h{
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  gap:10px;
-  margin:1.15em 0 .55em;
-  font-size:clamp(18px, 1.7vw, 24px);
-  font-weight:700;
-  letter-spacing:.22em;
-  line-height:1.4;
-  color:var(--ink);
-}
-.rite-h::before,
-.rite-h::after{
-  content:"";
-  width:48px;
-  height:22px;
-  flex:0 0 48px;
-  background:url("./images/rite-cloud.svg") center / contain no-repeat;
-}
-.rite-h::after{ transform:scaleX(-1); }
-.rite-copy p{
-  margin:0 0 .85em;
-  text-align:justify;
-  text-justify:inter-character;
-}
-.rite-line,
-.rite-stop,
-.rite-seal{
-  text-align:left;
-  text-justify:auto;
-}
-.rite-stop{
-  margin-top:1em;
-  font-weight:700;
-  letter-spacing:.06em;
-}
-.rite-copy a{
-  color:#7a1f14;
-  font-weight:700;
-  text-underline-offset:.18em;
-}
-.rite-url{
-  text-align:left;
-  text-justify:auto;
-  word-break:break-all;
-  font-weight:700;
+  padding:30px 34px 40px;
+  color:var(--dark);
+  line-height:1.8;
+  text-align: center; 
 }
 
 /* ===== UI 層 ===== */
@@ -332,14 +230,13 @@ body{
   animation: inkBreath 6s ease-in-out infinite;
 }
 
-/* ===== 十按鈕 ===== */
+/* ===== 九按鈕 ===== */
 .nav-panel{
   position:absolute;
   left:50%;
   bottom:calc(var(--inkBottomOverlap) * var(--navOffsetY) - var(--navPageShift));
   transform:translateX(-50%);
   width:min(var(--max), calc(100% - var(--safeX)*2));
-  max-width:calc(100% - var(--safeX)*2);
   pointer-events:auto;
 }
 
@@ -348,14 +245,12 @@ body{
   flex-wrap:wrap;
   justify-content:center;
   gap:var(--btnGap);
-  max-width:100%;
 }
 
     /* ===== 按鈕：使用 PNG 底圖（可反向色） ===== */
     .nav-btn{
       width: var(--btnW);
       height: var(--btnH);
-      flex: 0 0 auto;
       display:flex;
       align-items:center;
       justify-content:center;
@@ -438,6 +333,7 @@ body{
       transform: translateY(0) scale(0.99);
     }
 
+    .nav-btn{ flex: 0 0 auto; max-width: 100%; }
     /* ===== RWD ===== */
     @media (max-width: 900px){
       :root{ --btnW: 180px; --btnH: 60px; --btnGap: 14px; }
@@ -454,27 +350,293 @@ body{
         line-height: 1.25;
       }
     }
-    @media (max-width: 720px){
-      .rite{ flex-direction:column; }
-      .rite-visual{
-        flex: 0 0 148px;
-        height: 148px;
-      }
-      .rite-visual img{ object-fit:cover; object-position:center; }
-      .rite-copy{ padding:16px 16px 28px; }
-      .rite-h::before,
-      .rite-h::after{ width:36px; flex-basis:36px; }
-    }
-    @media (max-width: 560px){
-      .content-panel{
-        height: calc(100vh - var(--contentTop) - var(--contentShiftY) - 348px);
-        min-height: 220px;
-      }
-      .rite-visual{
-        flex-basis: 108px;
-        height: 108px;
-      }
-    }
+	
+	/* ===== 燈箱 ===== */
+/* ===== Gallery Grid（固定一行 6 張，不放大） ===== */
+.gallery{
+  display: grid;
+  grid-template-columns: repeat(6, 1fr); /* 固定 6 張 */
+  gap: 16px;
+  margin: 20px auto 32px;
+}
+
+/* 單張項目 */
+.gallery__item{
+  border-radius: 12px;
+  overflow: hidden;
+  background: rgba(0,0,0,.06);
+  cursor: pointer;
+}
+
+/* 縮圖本體 */
+.gallery__item img{
+  width: 100%;
+  aspect-ratio: 4 / 3;   /* 統一比例，避免跳動 */
+  object-fit: cover;
+  display: block;
+}
+
+
+/* ===== Lightbox Gallery ===== */
+.lb-gallery{
+  position:relative;
+  width:100%;
+  height:100%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.lb-gallery img{
+  max-width:100%;
+  max-height:calc(90vh - 140px);
+  border-radius:12px;
+}
+
+/* 左右切換按鈕 */
+.lb-nav{
+  position:absolute;
+  top:50%;
+  transform:translateY(-50%);
+  width:56px;
+  height:56px;
+  border-radius:50%;
+  background:rgba(0,0,0,.45);
+  border:1px solid rgba(255,255,255,.35);
+  color:#fff;
+  font-size:28px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  user-select:none;
+}
+
+.lb-nav.prev{ left:16px; }
+.lb-nav.next{ right:16px; }
+
+.lb-nav:active{ transform:translateY(-50%) scale(.96); }
+
+/* 張數顯示 */
+.lb-counter{
+  position:absolute;
+  bottom:18px;
+  right:22px;
+  color:#fff;
+  font-size:14px;
+  letter-spacing:.12em;
+  opacity:.85;
+}
+
+/* ===== Universal Touch Lightbox ===== */
+.lightbox{
+  position: fixed;
+  inset: 0;
+  z-index: 999999;              /* 永遠最上層 */
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(12px, 2vw, 24px);
+}
+.lightbox.is-open{ display:flex; }
+
+.lightbox__backdrop{
+  position:absolute;
+  inset:0;
+  background: rgba(0,0,0,.78);
+  backdrop-filter: blur(6px);
+}
+
+.lightbox__panel{
+  position: relative;
+  width: min(1200px, 94vw);
+  max-height: 90vh;
+  border-radius: 16px;
+  overflow: hidden;
+  background: rgba(15,15,15,.86);
+  border: 1px solid rgba(255,255,255,.15);
+  box-shadow: 0 30px 70px rgba(0,0,0,.45);
+  z-index: 1;
+}
+
+.lightbox__content{
+  width:100%;
+  padding: 18px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+/* 圖片自適應 */
+.lightbox__content img{
+  max-width: 100%;
+  max-height: calc(90vh - 120px); /* 留給關閉按鈕 */
+  width:auto;
+  height:auto;
+  border-radius: 12px;
+  display:block;
+}
+
+/* HTML5 影片自適應 */
+.lightbox__content video{
+  width: min(1100px, 94vw);
+  max-height: calc(90vh - 120px);
+  border-radius: 12px;
+  background:#000;
+}
+
+/* iframe 影片（YouTube/Vimeo）16:9 */
+.lightbox__iframe{
+  width: min(1100px, 94vw);
+  aspect-ratio: 16/9;
+  border-radius: 12px;
+  overflow:hidden;
+  background:#000;
+}
+.lightbox__iframe iframe{
+  width:100%;
+  height:100%;
+  border:0;
+  display:block;
+}
+
+/* 觸控友善的關閉按鈕 */
+.lightbox__close{
+  position:absolute;
+  top: 12px;
+  right: 12px;
+  height: 56px;
+  min-width: 120px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,.35);
+  background: rgba(0,0,0,.45);
+  color:#fff;
+  cursor:pointer;
+  z-index: 2;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap: 10px;
+
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+.lightbox__close span:first-child{ font-size: 22px; line-height: 1; }
+.lightbox__closeText{ font-size: 15px; letter-spacing: .12em; }
+
+body.is-lock{ overflow:hidden; }
+	/* ===== 燈箱 ===== */
+
+/* 御朱印公告內文框：對齊三月三海報 p4.png 的實際內容範圍 */
+.poster{
+  display:inline-block;
+  width:1200px;
+  height:685px;
+  position:relative;
+  vertical-align:top;
+  text-align:left;
+}
+.poster-card{
+  position:absolute;
+  left:4.111%;
+  top:2.045%;
+  width:92.167%;
+  height:93.865%;
+  display:flex;
+  background:#fff;
+  overflow:hidden;
+}
+.poster-art{
+  width:42.68%;
+  height:100%;
+  flex:0 0 42.68%;
+  object-fit:cover;
+  object-position:center center;
+  display:block;
+}
+.poster-copy{
+  flex:1 1 auto;
+  min-width:0;
+  height:100%;
+  overflow:auto;
+  padding:16px 26px 240px;
+  color:#42210b;
+  font-family:"Songti TC","PMingLiU","Songti SC","Noto Serif TC","Noto Serif CJK TC",serif;
+  font-size:17px;
+  line-height:1.9;
+  -webkit-overflow-scrolling:touch;
+}
+.poster-copy::-webkit-scrollbar{ width:8px; }
+.poster-copy::-webkit-scrollbar-thumb{ background:rgba(66,33,11,.35); border-radius:8px; }
+.poster-title{
+  margin:4px 0 10px;
+  text-align:center;
+  font-size:26px;
+  font-weight:700;
+  letter-spacing:.08em;
+  line-height:1.45;
+  color:#42210b;
+}
+.poster-h{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  margin:1.05em 0 .45em;
+  font-size:22px;
+  font-weight:700;
+  letter-spacing:.22em;
+  line-height:1.4;
+  color:#42210b;
+}
+.poster-h::before,
+.poster-h::after{
+  content:"";
+  width:52px;
+  height:28px;
+  flex:0 0 52px;
+  background:url("./images/rite-cloud.png") center / contain no-repeat;
+}
+.poster-h::after{ transform:scaleX(-1); }
+.poster-copy p{
+  margin:0 0 .8em;
+  text-align:justify;
+  text-justify:inter-character;
+}
+.poster-line,
+.poster-stop,
+.poster-seal{
+  text-align:left;
+  text-justify:auto;
+}
+.poster-stop{
+  margin-top:.9em;
+  font-weight:700;
+  letter-spacing:.06em;
+}
+.poster-copy a{
+  color:#7a1f14;
+  font-weight:700;
+  text-underline-offset:.18em;
+}
+.poster-url{
+  text-align:left;
+  text-justify:auto;
+  word-break:break-all;
+}
+.title-text.is-long{
+  font-size:clamp(12px, 1.85vw, 26px);
+  line-height:1.25;
+  letter-spacing:.04em;
+  padding:0 18%;
+}
+.title-text.is-long span{
+  display:block;
+  max-width:100%;
+  text-align:center;
+}
 </style>
 </head>
 
@@ -486,56 +648,53 @@ body{
   <div class="content-layer">
     <div class="content-panel">
       <div class="content-scroll">
-        <div class="rite">
-          <figure class="rite-visual">
-            <img src="images/p9-goshuin-post.jpg" alt="北靈宮御朱印受天同脈啟動預約受印">
-          </figure>
-          <article class="rite-copy">
-            <h1 class="rite-title">松柏嶺受天宮《受天同脈集印帳》<br>御朱印集印注意事項</h1>
 
-            <h2 class="rite-h">集印緣起</h2>
-            <p>北靈宮非常榮幸參與祖廟松柏嶺受天宮發起的《受天同脈集印帳》集印活動！恪守「先焚香參拜，再受印集章」的禮儀。御朱印不僅是造訪的紀錄，更是上帝公賜予的祝福與參拜憑證；懇請各位秉持誠敬之心，一同圓滿這份神聖的參拜證明！歡迎各位持集印帳的大德前來本宮參拜巡禮，並於本宮各殿完成專屬的 9 枚御朱印集章。</p>
-            <p>由於本宮佔地廣闊且各殿印章分散，為提供大家最完整的引導與服務，將採「完全預約制」，將由服務人員引導您巡禮各殿、圓滿集印！</p>
-
-            <h2 class="rite-h">預約須知</h2>
-            <p class="rite-line">開放預約日子：每週六、週日、週一（每週開放三天）</p>
-            <p class="rite-line">開放用印時間：早上 08:00 － 下午 17:00</p>
-            <p class="rite-line">本宮廟址：桃園市龜山區大青坑青龍嶺靈龜岩 12-1 號</p>
-            <p>溫馨提醒：請務必提前預約，切勿未預約自行前往！因廟方勤務繁忙，若未提前預約，恐無法即時抽派工作人員引導集印，敬請各位善信體諒與配合。</p>
-
-            <h2 class="rite-h">如何預約</h2>
-            <p>請於來宮前透過以下兩種方式進行預約，並於預約成功後，按時抵達本宮，將由廟方人員帶領您前往各殿集印：</p>
-            <p class="rite-line">LINE 官方帳號預約：搜尋 ID @lshlblc 即可私訊預約。</p>
-            <p class="rite-line">電話預約：撥打服務專線 03-3298685。</p>
-
-            <h2 class="rite-h">蓋印流程</h2>
-            <p>本宮御朱印共分為 4 個站點、總計 9 枚印章（搭配 3 種顏色的印台）。請於工作人員陪同下，依序完成以下步驟：</p>
-            <p class="rite-stop">第一站　靈山傳奇供品流通處</p>
-            <p class="rite-seal">第 1 印：使用紫色印台，蓋【左上紫雲章】（請重壓）</p>
-            <p class="rite-seal">第 2 印：使用紫色印台，蓋【右下紫雲章】（請重壓）</p>
-            <p class="rite-stop">第二站　本宮消災殿</p>
-            <p class="rite-seal">第 3 印：使用黑色印台，蓋【右方參拜章】（請輕壓並左右搖晃）</p>
-            <p class="rite-seal">第 4 印：使用黑色印台，蓋【中上本宮 Logo 章】（請輕壓並左右搖晃）</p>
-            <p class="rite-seal">第 5 印：使用黑色印台，蓋【左方歲次年月日章】（請輕壓並左右搖晃）</p>
-            <p class="rite-seal">第 6 印：使用紅色印台，蓋【中央玄武章】（請重壓）</p>
-            <p class="rite-stop">第三站　本宮靈山寶殿</p>
-            <p class="rite-seal">第 7 印：使用黑色印台，蓋【玉虛師相章】（請輕壓並左右搖晃）</p>
-            <p class="rite-seal">第 8 印：使用黑色印台，蓋【玄天上帝章】（請輕壓並左右搖晃）</p>
-            <p class="rite-stop">第四站　本宮五路財神祈願殿</p>
-            <p class="rite-seal">第 9 印：使用紅色印台，蓋【右下角元寶章】</p>
-            <p class="rite-seal">最後落款：請使用墨筆於集印頁親自寫上【今日歲次年、月、日】，即大功告成！</p>
-
-            <h2 class="rite-h">貼心叮嚀</h2>
-            <p>請留意各印章力道（重壓或輕壓搖晃），蓋出來的圖案最為清晰莊嚴。</p>
-            <p>請勿蓋錯印台顏色，全程皆會有廟方人員協助集印，集印完畢請將印章歸回原位。</p>
-            <p>基於對「受天同脈集印帳」的重視，現場恕無法受理將此印章集印於自備之筆記本、白紙或其他非官方紙張上，懇請諸位善信大德體諒與配合，若未依照規定集印至其他紙張之信眾，本宮有權將集印紙張收回。</p>
-            <p>現場開放結緣松柏嶺受天宮受天同脈集印帳，請洽服務人員。</p>
-            <p>請務必攜帶官方發行之「受天同脈集印帳」（每人限持 3 本以內），現場恕不受理超額代蓋。</p>
-            <p>相關資訊請查看 <a href="https://www.shoutian.org.tw/?act=menuinfo&amp;ml_id=20260807001&amp;cmd=list" target="_blank" rel="noopener noreferrer">松柏嶺受天宮 受天同脈集印章</a></p>
-            <p class="rite-url"><a href="https://www.shoutian.org.tw/?act=menuinfo&amp;ml_id=20260807001&amp;cmd=list" target="_blank" rel="noopener noreferrer">https://www.shoutian.org.tw/?act=menuinfo&amp;ml_id=20260807001&amp;cmd=list</a></p>
-          </article>
+        <div class="poster">
+          <div class="poster-card">
+            <img class="poster-art" src="images/p9-goshuin-post.jpg" alt="北靈宮御朱印受天同脈啟動預約受印">
+            <article class="poster-copy">
+              <h1 class="poster-title">松柏嶺受天宮《受天同脈集印帳》<br>御朱印集印注意事項</h1>
+              <h2 class="poster-h">集印緣起</h2>
+              <p>北靈宮非常榮幸參與祖廟松柏嶺受天宮發起的《受天同脈集印帳》集印活動！恪守「先焚香參拜，再受印集章」的禮儀。御朱印不僅是造訪的紀錄，更是上帝公賜予的祝福與參拜憑證；懇請各位秉持誠敬之心，一同圓滿這份神聖的參拜證明！歡迎各位持集印帳的大德前來本宮參拜巡禮，並於本宮各殿完成專屬的 9 枚御朱印集章。</p>
+              <p>由於本宮佔地廣闊且各殿印章分散，為提供大家最完整的引導與服務，將採「完全預約制」，將由服務人員引導您巡禮各殿、圓滿集印！</p>
+              <h2 class="poster-h">預約須知</h2>
+              <p class="poster-line">開放預約日子：每週六、週日、週一（每週開放三天）</p>
+              <p class="poster-line">開放用印時間：早上 08:00 － 下午 17:00</p>
+              <p class="poster-line">本宮廟址：桃園市龜山區大青坑青龍嶺靈龜岩 12-1 號</p>
+              <p>溫馨提醒：請務必提前預約，切勿未預約自行前往！因廟方勤務繁忙，若未提前預約，恐無法即時抽派工作人員引導集印，敬請各位善信體諒與配合。</p>
+              <h2 class="poster-h">如何預約</h2>
+              <p>請於來宮前透過以下兩種方式進行預約，並於預約成功後，按時抵達本宮，將由廟方人員帶領您前往各殿集印：</p>
+              <p class="poster-line">LINE 官方帳號預約：搜尋 ID @lshlblc 即可私訊預約。</p>
+              <p class="poster-line">電話預約：撥打服務專線 03-3298685。</p>
+              <h2 class="poster-h">蓋印流程</h2>
+              <p>本宮御朱印共分為 4 個站點、總計 9 枚印章（搭配 3 種顏色的印台）。請於工作人員陪同下，依序完成以下步驟：</p>
+              <p class="poster-stop">第一站　靈山傳奇供品流通處</p>
+              <p class="poster-seal">第 1 印：使用紫色印台，蓋【左上紫雲章】（請重壓）</p>
+              <p class="poster-seal">第 2 印：使用紫色印台，蓋【右下紫雲章】（請重壓）</p>
+              <p class="poster-stop">第二站　本宮消災殿</p>
+              <p class="poster-seal">第 3 印：使用黑色印台，蓋【右方參拜章】（請輕壓並左右搖晃）</p>
+              <p class="poster-seal">第 4 印：使用黑色印台，蓋【中上本宮 Logo 章】（請輕壓並左右搖晃）</p>
+              <p class="poster-seal">第 5 印：使用黑色印台，蓋【左方歲次年月日章】（請輕壓並左右搖晃）</p>
+              <p class="poster-seal">第 6 印：使用紅色印台，蓋【中央玄武章】（請重壓）</p>
+              <p class="poster-stop">第三站　本宮靈山寶殿</p>
+              <p class="poster-seal">第 7 印：使用黑色印台，蓋【玉虛師相章】（請輕壓並左右搖晃）</p>
+              <p class="poster-seal">第 8 印：使用黑色印台，蓋【玄天上帝章】（請輕壓並左右搖晃）</p>
+              <p class="poster-stop">第四站　本宮五路財神祈願殿</p>
+              <p class="poster-seal">第 9 印：使用紅色印台，蓋【右下角元寶章】</p>
+              <p class="poster-seal">最後落款：請使用墨筆於集印頁親自寫上【今日歲次年、月、日】，即大功告成！</p>
+              <h2 class="poster-h">貼心叮嚀</h2>
+              <p>請留意各印章力道（重壓或輕壓搖晃），蓋出來的圖案最為清晰莊嚴。</p>
+              <p>請勿蓋錯印台顏色，全程皆會有廟方人員協助集印，集印完畢請將印章歸回原位。</p>
+              <p>基於對「受天同脈集印帳」的重視，現場恕無法受理將此印章集印於自備之筆記本、白紙或其他非官方紙張上，懇請諸位善信大德體諒與配合，若未依照規定集印至其他紙張之信眾，本宮有權將集印紙張收回。</p>
+              <p>現場開放結緣松柏嶺受天宮受天同脈集印帳，請洽服務人員。</p>
+              <p>請務必攜帶官方發行之「受天同脈集印帳」（每人限持 3 本以內），現場恕不受理超額代蓋。</p>
+              <p>相關資訊請查看 <a href="https://www.shoutian.org.tw/?act=menuinfo&amp;ml_id=20260807001&amp;cmd=list" target="_blank" rel="noopener noreferrer">松柏嶺受天宮 受天同脈集印章</a></p>
+              <p class="poster-url"><a href="https://www.shoutian.org.tw/?act=menuinfo&amp;ml_id=20260807001&amp;cmd=list" target="_blank" rel="noopener noreferrer">https://www.shoutian.org.tw/?act=menuinfo&amp;ml_id=20260807001&amp;cmd=list</a></p>
+            </article>
+          </div>
         </div>
       </div>
+      <div class="resize-handle"></div>
     </div>
   </div>
 
@@ -548,7 +707,7 @@ body{
       </div>
 
       <div class="title-wrap">
-        <div class="title-text">御朱印公告</div>
+        <div class="title-text is-long"><span>受天同脈集印帳<br>御朱印注意事項</span></div>
        </div>
 
       <div class="actions">
@@ -571,14 +730,446 @@ body{
         <a class="nav-btn" href="./p07_chongyang.html">九月九重陽暨<br/>玄天上帝得道飛昇</a>
         <a class="nav-btn" href="./p08_tianshe.html">天赦日</a>
         <a class="nav-btn" href="./p09_videos.html">北靈宮<br>相關影片介紹</a>
-        <a class="nav-btn is-invert" href="./p10_goshuin-rules.html">御朱印<br>公告</a>
-      </nav>
+        <a class="nav-btn is-invert" href="./p10_goshuin-rules.html">受天同脈集印帳<br>御朱印注意事項</a>
+          </nav>
    </div>
 
   </div>
 </div>
+	<!-- 燈箱容器開頭 -->
+<!-- Universal Touch Lightbox (Image/Video) -->
+<div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true">
+  <div class="lightbox__backdrop" data-lb-close></div>
+
+  <div class="lightbox__panel" role="document">
+    <button class="lightbox__close" type="button" data-lb-close aria-label="關閉燈箱">
+      <span aria-hidden="true">✕</span>
+      <span class="lightbox__closeText">關閉</span>
+    </button>
+
+    <div class="lightbox__content" id="lightboxContent"></div>
+  </div>
+</div>
+	<!-- ✅ YouTube player warm-up（不顯示、不影響版面） -->
+<div id="yt-preload" style="position:fixed;left:-9999px;top:-9999px;width:1px;height:1px;overflow:hidden;">
+  <iframe
+    src="https://www.youtube-nocookie.com/embed/KnPzXYsPy4E?playsinline=1&rel=0&modestbranding=1"
+    loading="eager"
+    referrerpolicy="strict-origin-when-cross-origin"
+    allow="autoplay; encrypted-media; fullscreen; picture-in-picture">
+  </iframe>
+</div>
 <!-- Subpage BGM: no enter gate. ../bgm.mp3 via assets/bgm.js (plays after the homepage tap; otherwise the next tap or Enter/Space). -->
 <audio id="bgm" src="../bgm.mp3" loop preload="auto"></audio>
-<script src="../assets/bgm.js"></script>
+<script src="../assets/bgm.js"></script>		
+	
+<script>
+(() => {
+  // =========================================================
+  // State + Elements
+  // =========================================================
+  let galleryImages = []; // 這裡放「大圖」URL 清單
+  let currentIndex = 0;
+
+  const lb = document.getElementById('lightbox');
+  const content = document.getElementById('lightboxContent');
+
+  if (!lb || !content) {
+    console.warn('[Lightbox] Missing #lightbox or #lightboxContent');
+    return;
+  }
+
+  // =========================================================
+  // Utils
+  // =========================================================
+  const isImageFile = (url) => /\.(png|jpg|jpeg|webp|gif|svg)(\?.*)?$/i.test(url || '');
+  const isVideoFile = (url) => /\.(mp4|webm|ogg)(\?.*)?$/i.test(url || '');
+  const isYouTubeEmbed = (url) => /youtube(-nocookie)?\.com\/embed\//i.test(url || '');
+
+  const safeOrigin = () => {
+    try {
+      const o = window.location.origin;
+      return (o && o !== 'null') ? encodeURIComponent(o) : '';
+    } catch {
+      return '';
+    }
+  };
+
+  // 你目前用 nocookie；若要改成 youtube.com，把網域換掉即可
+  const buildYouTubeEmbedById = (id) => {
+    const origin = safeOrigin();
+    const originQS = origin ? `&origin=${origin}` : '';
+    return `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0&playsinline=1&modestbranding=1${originQS}`;
+  };
+
+  const buildYouTubeWatchUrl = (id) =>
+    `https://www.youtube.com/watch?v=${encodeURIComponent(id)}`;
+
+  // =========================================================
+  // Lightbox Core
+  // =========================================================
+  const open = (html) => {
+    content.innerHTML = html;
+    lb.classList.add('is-open');
+    lb.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('is-lock');
+  };
+
+  const close = () => {
+    lb.classList.remove('is-open');
+    lb.setAttribute('aria-hidden', 'true');
+    content.innerHTML = ''; // stop video/iframe immediately
+    document.body.classList.remove('is-lock');
+  };
+
+  // =========================================================
+  // Gallery Lightbox (Swipeable)
+  // =========================================================
+  const renderGallery = () => {
+    const src = galleryImages[currentIndex];
+
+    content.innerHTML = `
+      <div class="lb-gallery">
+        <button class="lb-nav prev" type="button" aria-label="上一張">‹</button>
+        <img src="${src}" alt="" decoding="async">
+        <button class="lb-nav next" type="button" aria-label="下一張">›</button>
+        <div class="lb-counter">${currentIndex + 1} / ${galleryImages.length}</div>
+      </div>
+    `;
+
+    // ✅ 預載下一張（只預載 1 張，省資源但更順）
+    if (galleryImages.length > 1) {
+      const nextIndex = (currentIndex + 1) % galleryImages.length;
+      const pre = new Image();
+      pre.decoding = 'async';
+      pre.src = galleryImages[nextIndex];
+    }
+  };
+
+  const openGallery = (index) => {
+    if (!galleryImages.length) {
+      console.warn('[Gallery] No images loaded (galleryImages is empty).');
+      return;
+    }
+    currentIndex = Math.max(0, Math.min(index, galleryImages.length - 1));
+    renderGallery();
+    lb.classList.add('is-open');
+    lb.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('is-lock');
+  };
+
+  const prev = () => {
+    if (!galleryImages.length) return;
+    currentIndex = (currentIndex - 1 + galleryImages.length) % galleryImages.length;
+    renderGallery();
+  };
+
+  const next = () => {
+    if (!galleryImages.length) return;
+    currentIndex = (currentIndex + 1) % galleryImages.length;
+    renderGallery();
+  };
+
+  // =========================================================
+  // YouTube Lightbox + Fallback
+  // =========================================================
+  const renderYouTubeFallback = (id) => `
+    <div style="text-align:center;color:#fff;">
+      <p style="font-size:18px;letter-spacing:.08em;margin:0 0 10px;">影片無法嵌入播放</p>
+      <a href="${buildYouTubeWatchUrl(id)}" target="_blank" rel="noopener noreferrer"
+         style="display:inline-flex;margin-top:6px;
+         padding:14px 28px;border-radius:999px;
+         border:1px solid rgba(255,255,255,.4);
+         background:rgba(255,255,255,.15);
+         color:#fff;text-decoration:none;">
+        改用 YouTube 開啟
+      </a>
+    </div>
+  `;
+
+  const openYouTubeWithFallback = (id) => {
+    const embedUrl = buildYouTubeEmbedById(id);
+
+    // ✅ 先插 iframe（不先給 src），下一個 tick 才塞 src（部分 WebView 較穩）
+    open(`
+      <div class="lightbox__iframe">
+        <iframe id="lbYT"
+          src=""
+          allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
+          allowfullscreen
+          referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      </div>
+    `);
+
+    const iframe = document.getElementById('lbYT');
+    let loaded = false;
+
+    setTimeout(() => { iframe.src = embedUrl; }, 0);
+
+    // If blocked / slow, show fallback button after timeout
+    const timer = setTimeout(() => {
+      if (!loaded && lb.classList.contains('is-open')) {
+        content.innerHTML = renderYouTubeFallback(id);
+      }
+    }, 2500);
+
+    iframe.addEventListener('load', () => {
+      loaded = true;
+      clearTimeout(timer);
+    });
+  };
+
+  // =========================================================
+  // Load Gallery JSON (Ultra low-resource: small thumbs + full images)
+  // 支援兩種 JSON：
+  // A) 舊格式（你目前的 p5.json）:
+  //    { "basePath":"./", "images":["001.jpg","002.jpg"...] }
+  //    → 縮圖=大圖（仍有 IO 懶載入，只是不省流量）
+  //
+  // B) 新格式（推薦）:
+  //    { "thumbPath":"./thumbs/", "fullPath":"./",
+  //      "images":[{"t":"001.jpg","f":"001.jpg"}, ...] }
+  // =========================================================
+  const galleries = Array.from(document.querySelectorAll('.gallery[data-gallery-index]'));
+  const makeURL = (path, base) => new URL(path, base).toString();
+
+  // ✅ 真懶載入：img 先不給 src，只放 data-src；進入視窗附近才開始下載
+  const io = ('IntersectionObserver' in window)
+    ? new IntersectionObserver((entries) => {
+        entries.forEach((ent) => {
+          if (!ent.isIntersecting) return;
+          const img = ent.target;
+          const realSrc = img.dataset.src;
+          if (realSrc && !img.getAttribute('src')) img.setAttribute('src', realSrc);
+          io.unobserve(img);
+        });
+      }, { root: null, rootMargin: '300px 0px', threshold: 0.01 })
+    : null;
+
+  galleries.forEach((galleryEl) => {
+    const indexUrl = galleryEl.dataset.galleryIndex;
+    if (!indexUrl) return;
+
+    fetch(indexUrl, { cache: 'no-store' })
+      .then((res) => {
+        if (!res.ok) throw new Error(`Fetch gallery index failed (${res.status})`);
+        return res.json();
+      })
+      .then((data) => {
+        const indexBase = new URL(indexUrl, location.href);
+
+        // New format base
+        const thumbBase = new URL((data.thumbPath ?? ''), indexBase);
+        const fullBase  = new URL((data.fullPath  ?? ''), indexBase);
+
+        // Old format base
+        const oldBase = new URL((data.basePath ?? ''), indexBase);
+
+
+        let items = [];
+
+        if (Array.isArray(data.images) && data.images.length && typeof data.images[0] === 'object') {
+          // New format: [{t,f}]
+          items = data.images.map((it) => ({
+            thumb: makeURL(it.t, thumbBase),
+            full:  makeURL(it.f, fullBase),
+          }));
+        } else {
+          // Old format: ["001.jpg"...]
+          const arr = Array.isArray(data.images) ? data.images : [];
+          items = arr.map((name) => ({
+            // 沒有 thumbPath 時，thumb 就用同一路徑（仍有 IO 懶載入）
+            thumb: makeURL(name, data.thumbPath ? thumbBase : oldBase),
+            full:  makeURL(name, oldBase),
+          }));
+        }
+
+        // 大圖清單給燈箱用
+        galleryEl.__imgs = items.map((it) => it.full);
+
+        // 先塞縮圖 DOM，但不立刻下載（只放 data-src）
+        galleryEl.innerHTML = items.map((it, i) => `
+          <div class="gallery__item">
+            <img
+              data-index="${i}"
+              data-src="${it.thumb}"
+              alt=""
+              loading="lazy"
+              decoding="async"
+            >
+          </div>
+        `).join('');
+
+        const imgs = Array.from(galleryEl.querySelectorAll('img[data-src]'));
+        if (io) imgs.forEach((img) => io.observe(img));
+        else imgs.forEach((img) => { img.src = img.dataset.src; }); // fallback
+      })
+      .catch((err) => {
+        console.error('[Gallery] Load failed:', err);
+        galleryEl.innerHTML = `
+          <div style="padding:10px;color:#fff;background:rgba(120,0,0,.35);border-radius:10px;">
+            相簿載入失敗：${err.message}
+          </div>
+        `;
+      });
+  });
+
+  // =========================================================
+  // Events
+  // =========================================================
+  document.addEventListener('click', (e) => {
+    // 1) Gallery thumbnail click
+    const gImg = e.target.closest('.gallery img[data-index]');
+    if (gImg) {
+      const galleryEl = gImg.closest('.gallery');
+      galleryImages = (galleryEl && galleryEl.__imgs) ? galleryEl.__imgs : [];
+      openGallery(parseInt(gImg.dataset.index, 10));
+      return;
+    }
+
+    // 2) Generic lightbox trigger (YouTube thumbnail etc.)
+    const t = e.target.closest('[data-lightbox]');
+    if (!t) return;
+
+    e.preventDefault();
+
+    // YouTube by ID
+    if (t.dataset.youtubeId) {
+      openYouTubeWithFallback(t.dataset.youtubeId);
+      return;
+    }
+
+    // data-src > href > src
+    const src = t.dataset.src || t.getAttribute('href') || t.getAttribute('src');
+    if (!src) return;
+
+    if (isImageFile(src)) {
+      galleryImages = [src];
+      openGallery(0);
+      return;
+    }
+
+    if (isVideoFile(src)) {
+      open(`
+        <video controls autoplay playsinline>
+          <source src="${src}">
+          您的瀏覽器不支援影片播放。
+        </video>
+      `);
+      return;
+    }
+
+    // YouTube embed URL
+    if (isYouTubeEmbed(src)) {
+      const m = src.match(/embed\/([a-zA-Z0-9_-]{6,})/);
+      if (m && m[1]) openYouTubeWithFallback(m[1]);
+      return;
+    }
+  });
+
+  // Prev/Next buttons
+  content.addEventListener('click', (e) => {
+    if (e.target.classList.contains('prev')) prev();
+    if (e.target.classList.contains('next')) next();
+  });
+
+  // Swipe
+  let startX = 0;
+  content.addEventListener('touchstart', (e) => {
+    startX = e.touches[0].clientX;
+  }, { passive: true });
+
+  content.addEventListener('touchend', (e) => {
+    const dx = e.changedTouches[0].clientX - startX;
+    if (Math.abs(dx) > 40) dx > 0 ? prev() : next();
+  }, { passive: true });
+
+  // Close
+  lb.addEventListener('click', (e) => {
+    if (e.target.matches('[data-lb-close]')) close();
+  });
+
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && lb.classList.contains('is-open')) close();
+  });
+
+  // Optional: expose close for other scripts
+  window.__closeLightbox = close;
+})();
+
+
+// =========================================================
+// 拉桿（保留你原本的 resize-handle）
+// =========================================================
+(() => {
+  const panel = document.querySelector('.content-panel');
+  const handle = document.querySelector('.resize-handle');
+  if (!panel || !handle) return;
+
+  const rootStyle = getComputedStyle(document.documentElement);
+  const minRatio = parseFloat(rootStyle.getPropertyValue('--panelMinRatio')) || 0.4;
+  const maxRatio = parseFloat(rootStyle.getPropertyValue('--panelMaxRatio')) || 0.75;
+
+  let startY = 0;
+  let startH = 0;
+  let hitMin = false;
+  let hitMax = false;
+
+  const vh = () => window.innerHeight;
+  const clamp = (v, min, max) => Math.min(Math.max(v, min), max);
+
+  const vibrate = () => {
+    if (navigator.vibrate) navigator.vibrate(50); // 50ms 輕震
+  };
+
+  const onMove = (clientY) => {
+    const delta = clientY - startY;
+    const newPx = startH + delta;
+
+    const minPx = vh() * minRatio;
+    const maxPx = vh() * maxRatio;
+
+    const clamped = clamp(newPx, minPx, maxPx);
+    panel.style.height = clamped + 'px';
+
+    if (newPx <= minPx) {
+      if (!hitMin) { vibrate(); hitMin = true; }
+    } else {
+      hitMin = false;
+    }
+
+    if (newPx >= maxPx) {
+      if (!hitMax) { vibrate(); hitMax = true; }
+    } else {
+      hitMax = false;
+    }
+  };
+
+  const onStart = (e) => {
+    e.preventDefault();
+    startY = e.touches ? e.touches[0].clientY : e.clientY;
+    startH = panel.getBoundingClientRect().height;
+    hitMin = hitMax = false;
+
+    document.addEventListener('mousemove', onMouseMove);
+    document.addEventListener('mouseup', onEnd);
+    document.addEventListener('touchmove', onTouchMove, { passive: false });
+    document.addEventListener('touchend', onEnd);
+  };
+
+  const onMouseMove = (e) => onMove(e.clientY);
+  const onTouchMove = (e) => { e.preventDefault(); onMove(e.touches[0].clientY); };
+
+  const onEnd = () => {
+    document.removeEventListener('mousemove', onMouseMove);
+    document.removeEventListener('mouseup', onEnd);
+    document.removeEventListener('touchmove', onTouchMove);
+    document.removeEventListener('touchend', onEnd);
+  };
+
+  handle.addEventListener('mousedown', onStart);
+  handle.addEventListener('touchstart', onStart, { passive: false });
+})();
+</script>
 	</body>
 </html>
