@@ -548,13 +548,44 @@ body.is-lock{ overflow:hidden; }
   background:#fff;
   overflow:hidden;
 }
-.poster-art{
-  width:42.68%;
-  height:100%;
+.poster-photos{
   flex:0 0 42.68%;
-  object-fit:cover;
-  object-position:center center;
+  width:42.68%;
+  align-self:flex-start;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:8px;
+  max-height:calc(100vh - var(--contentTop) - var(--contentShiftY) - 250px);
+  overflow-x:hidden;
+  overflow-y:auto;
+  min-height:0;
+  padding-bottom:12px;
+  box-sizing:border-box;
+}
+.poster-photos img{
   display:block;
+  width:100%;
+  height:auto;
+  max-width:100%;
+  margin:0 auto;
+  object-fit:contain;
+  flex:0 0 auto;
+}
+@media (max-width: 720px){
+  .poster-photos{
+    width:min(42.68%, calc((100vw - 128px) / 1.1));
+    flex-basis:min(42.68%, calc((100vw - 128px) / 1.1));
+    max-height:calc(100vh - var(--contentTop) - var(--contentShiftY) - 430px);
+  }
+  .poster-photos img{
+    width:100%;
+    height:auto;
+  }
+}
+.poster-mark{
+  color:#e10600;
+  font-weight:700;
 }
 .poster-copy{
   flex:1 1 auto;
@@ -651,7 +682,11 @@ body.is-lock{ overflow:hidden; }
 
         <div class="poster">
           <div class="poster-card">
-            <img class="poster-art" src="images/p9-goshuin-post.jpg" alt="北靈宮御朱印受天同脈啟動預約受印">
+            <div class="poster-photos">
+              <img src="images/p9-goshuin-post.jpg" alt="北靈宮御朱印受天同脈啟動預約受印">
+              <img src="images/p9-goshuin-1.jpg" alt="松柏嶺受天宮《受天同脈集印帳》御朱印集印帳">
+              <img src="images/p9-goshuin-2.jpg" alt="受天同脈集印帳封面與紅色鏤空內頁">
+            </div>
             <article class="poster-copy">
               <h1 class="poster-title">松柏嶺受天宮《受天同脈集印帳》<br>御朱印集印注意事項</h1>
               <h2 class="poster-h">集印緣起</h2>
@@ -683,12 +718,12 @@ body.is-lock{ overflow:hidden; }
               <p class="poster-seal">第 9 印：使用紅色印台，蓋【右下角元寶章】</p>
               <p class="poster-seal">最後落款：請使用墨筆於集印頁親自寫上【今日歲次年、月、日】，即大功告成！</p>
               <h2 class="poster-h">貼心叮嚀</h2>
-              <p>請留意各印章力道（重壓或輕壓搖晃），蓋出來的圖案最為清晰莊嚴。</p>
-              <p>請勿蓋錯印台顏色，全程皆會有廟方人員協助集印，集印完畢請將印章歸回原位。</p>
-              <p>基於對「受天同脈集印帳」的重視，現場恕無法受理將此印章集印於自備之筆記本、白紙或其他非官方紙張上，懇請諸位善信大德體諒與配合，若未依照規定集印至其他紙張之信眾，本宮有權將集印紙張收回。</p>
-              <p>現場開放結緣松柏嶺受天宮受天同脈集印帳，請洽服務人員。</p>
-              <p>請務必攜帶官方發行之「受天同脈集印帳」（每人限持 3 本以內），現場恕不受理超額代蓋。</p>
-              <p>相關資訊請查看 <a href="https://www.shoutian.org.tw/?act=menuinfo&amp;ml_id=20260807001&amp;cmd=list" target="_blank" rel="noopener noreferrer">松柏嶺受天宮 受天同脈集印章</a></p>
+              <p><span class="poster-mark">‼️</span> 請留意各印章力道（重壓或輕壓搖晃），蓋出來的圖案最為清晰莊嚴。</p>
+              <p><span class="poster-mark">‼️</span> 請勿蓋錯印台顏色，全程皆會有廟方人員協助集印，集印完畢請將印章歸回原位。</p>
+              <p><span class="poster-mark">‼️</span> 基於對「受天同脈集印帳」的重視，現場恕無法受理將此印章集印於自備之筆記本、白紙或其他非官方紙張上，懇請諸位善信大德體諒與配合，若未依照規定集印至其他紙張之信眾，本宮有權將集印紙張收回。</p>
+              <p><span class="poster-mark">‼️</span> 現場開放結緣松柏嶺受天宮受天同脈集印帳，請洽服務人員。</p>
+              <p><span class="poster-mark">‼️</span> 請務必攜帶官方發行之「受天同脈集印帳」（每人限持 3 本以內），現場恕不受理超額代蓋。</p>
+              <p>相關資訊請查看 <a href="https://www.shoutian.org.tw/?act=menuinfo&amp;ml_id=20260807001&amp;cmd=list" target="_blank" rel="noopener noreferrer">松柏嶺受天宮 受天同脈集印帳</a></p>
               <p class="poster-url"><a href="https://www.shoutian.org.tw/?act=menuinfo&amp;ml_id=20260807001&amp;cmd=list" target="_blank" rel="noopener noreferrer">https://www.shoutian.org.tw/?act=menuinfo&amp;ml_id=20260807001&amp;cmd=list</a></p>
             </article>
           </div>
