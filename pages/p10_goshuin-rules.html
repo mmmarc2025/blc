@@ -554,26 +554,33 @@ body.is-lock{ overflow:hidden; }
   align-self:flex-start;
   display:flex;
   flex-direction:column;
-  align-items:flex-start;
+  align-items:center;
   gap:8px;
   max-height:calc(100vh - var(--contentTop) - var(--contentShiftY) - 250px);
-  overflow:auto;
+  overflow-x:hidden;
+  overflow-y:auto;
   min-height:0;
+  padding-bottom:12px;
+  box-sizing:border-box;
 }
 .poster-photos img{
   display:block;
-  width:auto;
-  max-width:100%;
+  width:100%;
   height:auto;
-  max-height:calc((100vh - var(--contentTop) - var(--contentShiftY) - 270px) / 3);
+  max-width:100%;
+  margin:0 auto;
   object-fit:contain;
+  flex:0 0 auto;
 }
 @media (max-width: 720px){
   .poster-photos{
+    width:min(42.68%, calc((100vw - 128px) / 1.1));
+    flex-basis:min(42.68%, calc((100vw - 128px) / 1.1));
     max-height:calc(100vh - var(--contentTop) - var(--contentShiftY) - 430px);
   }
   .poster-photos img{
-    max-height:calc((100vh - var(--contentTop) - var(--contentShiftY) - 450px) / 3);
+    width:100%;
+    height:auto;
   }
 }
 .poster-mark{
